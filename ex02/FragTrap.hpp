@@ -3,25 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   FragTrap.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julienbelda <julienbelda@student.42.fr>    +#+  +:+       +#+        */
+/*   By: jul <jul@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 12:08:49 by julienbelda       #+#    #+#             */
-/*   Updated: 2025/12/06 12:08:50 by julienbelda      ###   ########.fr       */
+/*   Updated: 2026/03/09 23:52:21 by jul              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// FragTrap.hpp - derived robot that loves high fives
-#pragma once
+#ifndef FRAGTRAP_HPP
+#define FRAGTRAP_HPP
 
 #include "ClapTrap.hpp"
 
-class FragTrap : public ClapTrap {
-public:
-    FragTrap(const std::string& name);
-    FragTrap(const FragTrap& other);
-    FragTrap& operator=(const FragTrap& other);
-    ~FragTrap();
+class FragTrap: public ClapTrap
+{
+    public:
+        FragTrap();
+        FragTrap(const std::string& name);
+        FragTrap(const FragTrap& other);
+        FragTrap& operator=(const FragTrap& other);
+        ~FragTrap();
 
-    void attack(const std::string& target);
-    void highFivesGuys();
+        void attack(const std::string& target);
+        void highFivesGuys();
 };
+
+#endif

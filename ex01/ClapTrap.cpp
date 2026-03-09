@@ -3,16 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   ClapTrap.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julienbelda <julienbelda@student.42.fr>    +#+  +:+       +#+        */
+/*   By: jul <jul@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 12:07:57 by julienbelda       #+#    #+#             */
-/*   Updated: 2025/12/06 12:07:58 by julienbelda      ###   ########.fr       */
+/*   Updated: 2026/03/09 23:42:45 by jul              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ClapTrap.hpp"
 
-#include <iostream>
+ClapTrap::ClapTrap() : _name("Default"), _hitPoints(10), _energyPoints(10), _attackDamage(0)
+{
+    std::cout << "ClapTrap " << _name << " default constructed.\n";
+}
 
 ClapTrap::ClapTrap(const std::string& name)
     : _name(name), _hitPoints(10), _energyPoints(10), _attackDamage(0)
@@ -54,8 +57,7 @@ void ClapTrap::attack(const std::string& target)
     }
     --_energyPoints;
     std::cout << "ClapTrap " << _name << " attacks " << target
-              << ", causing " << _attackDamage << " points of damage! "
-              << "(energy left: " << _energyPoints << ")\n";
+              << ", causing " << _attackDamage << " points of damage! " << ")\n";
 }
 
 void ClapTrap::takeDamage(unsigned int amount)
@@ -88,6 +90,5 @@ void ClapTrap::beRepaired(unsigned int amount)
     --_energyPoints;
     _hitPoints += amount;
     std::cout << "ClapTrap " << _name << " repairs itself for " << amount
-              << " hit points. (hit points: " << _hitPoints
-              << ", energy left: " << _energyPoints << ")\n";
+              << " hit points. (hit points: " << _hitPoints << ")\n";
 }

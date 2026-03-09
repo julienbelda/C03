@@ -3,16 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   ScavTrap.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julienbelda <julienbelda@student.42.fr>    +#+  +:+       +#+        */
+/*   By: jul <jul@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 12:08:16 by julienbelda       #+#    #+#             */
-/*   Updated: 2025/12/06 12:08:16 by julienbelda      ###   ########.fr       */
+/*   Updated: 2026/03/09 23:51:40 by jul              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScavTrap.hpp"
 
-#include <iostream>
+ScavTrap::ScavTrap(): ClapTrap()
+{
+    _hitPoints = 100;
+    _energyPoints = 50;
+    _attackDamage = 20;
+    std::cout << "ScavTrap " << _name << " constructed.\n";
+}
 
 ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
 {
@@ -51,9 +57,8 @@ void ScavTrap::attack(const std::string& target)
         return;
     }
     --_energyPoints;
-    std::cout << "ScavTrap " << _name << " fiercely attacks " << target
-              << ", causing " << _attackDamage << " points of damage! "
-              << "(energy left: " << _energyPoints << ")\n";
+    std::cout << "ScavTrap " << _name << " attacks " << target
+              << ", causing " << _attackDamage << " points of damage! " << "\n";
 }
 
 void ScavTrap::guardGate()

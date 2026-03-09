@@ -3,32 +3,36 @@
 /*                                                        :::      ::::::::   */
 /*   ClapTrap.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julienbelda <julienbelda@student.42.fr>    +#+  +:+       +#+        */
+/*   By: jul <jul@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 12:07:40 by julienbelda       #+#    #+#             */
-/*   Updated: 2025/12/06 12:07:41 by julienbelda      ###   ########.fr       */
+/*   Updated: 2026/03/09 23:27:58 by jul              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// ClapTrap.hpp - header for the ClapTrap class
-#pragma once
+#ifndef CLAPTRAP_HPP
+#define CLAPTRAP_HPP
 
 #include <string>
+#include <iostream>
 
 class ClapTrap
 {
     private:
-    std::string _name;
-    unsigned int _hitPoints;
-    unsigned int _energyPoints;
-    unsigned int _attackDamage;
+        std::string _name;
+        unsigned int _hitPoints;
+        unsigned int _energyPoints;
+        unsigned int _attackDamage;
 
     public:
-    ClapTrap(const std::string &name);
-    ClapTrap(const ClapTrap &other);
-    ClapTrap &operator=(const ClapTrap& other);
-    ~ClapTrap();
-    void attack(const std::string& target);
-    void takeDamage(unsigned int amount);
-    void beRepaired(unsigned int amount);
+        ClapTrap();
+        ClapTrap(const std::string &name);
+        ClapTrap(const ClapTrap &other);
+        ClapTrap &operator=(const ClapTrap& other);
+        ~ClapTrap();
+        void attack(const std::string& target);
+        void takeDamage(unsigned int amount);
+        void beRepaired(unsigned int amount);
 };
+
+#endif

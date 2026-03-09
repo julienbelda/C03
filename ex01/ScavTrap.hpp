@@ -3,21 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   ScavTrap.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julienbelda <julienbelda@student.42.fr>    +#+  +:+       +#+        */
+/*   By: jul <jul@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 12:08:20 by julienbelda       #+#    #+#             */
-/*   Updated: 2025/12/06 12:08:21 by julienbelda      ###   ########.fr       */
+/*   Updated: 2026/03/09 23:45:37 by jul              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// ScavTrap.hpp - derived robot with gate-keeping ability
-#pragma once
+#ifndef SCAVTRAP_HPP
+#define SCAVTRAP_HPP
 
 #include "ClapTrap.hpp"
 
 class ScavTrap : public ClapTrap
 {
 public:
+    ScavTrap();
     ScavTrap(const std::string& name);
     ScavTrap(const ScavTrap& other);
     ScavTrap& operator=(const ScavTrap& other);
@@ -26,3 +27,5 @@ public:
     void attack(const std::string& target);
     void guardGate();
 };
+
+#endif

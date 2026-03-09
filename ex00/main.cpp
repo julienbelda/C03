@@ -3,37 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julienbelda <julienbelda@student.42.fr>    +#+  +:+       +#+        */
+/*   By: jul <jul@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 12:07:45 by julienbelda       #+#    #+#             */
-/*   Updated: 2025/12/06 12:07:46 by julienbelda      ###   ########.fr       */
+/*   Updated: 2026/03/08 21:05:11 by jul              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ClapTrap.hpp"
 
-#include <iostream>
-
-int main()
+int main (void)
 {
-    std::cout << "=== ClapTrap demo ===\n";
+	ClapTrap perso1("JUL");
 
-    ClapTrap alpha("Alpha");
-    ClapTrap beta("Beta");
-
-    alpha.attack("a training dummy");
-    beta.takeDamage(3);
-    beta.beRepaired(5);
-
-    for (int i = 0; i < 10; ++i)
-    {
-        alpha.attack("practice target");
-    }
-
-    alpha.takeDamage(15);
-    alpha.beRepaired(2);
-    alpha.attack("last target");
-
-    std::cout << "=== End of demo ===\n";
-    return 0;
+	perso1.attack("PAUL");
+	perso1.takeDamage(5);
+	perso1.beRepaired(3);
+	perso1.takeDamage(4);
+	perso1.attack("PAUL");
+	perso1.beRepaired(3);
+	perso1.attack("PAUL");
+	perso1.beRepaired(3);
+	perso1.attack("PAUL");
+	perso1.beRepaired(3);
+	perso1.attack("PAUL");
+	perso1.beRepaired(3);
+	perso1.attack("PAUL");
+	perso1.beRepaired(3);		
+	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julienbelda <julienbelda@student.42.fr>    +#+  +:+       +#+        */
+/*   By: jul <jul@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 12:08:57 by julienbelda       #+#    #+#             */
-/*   Updated: 2025/12/06 12:08:58 by julienbelda      ###   ########.fr       */
+/*   Updated: 2026/03/09 16:21:37 by jul              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,42 +16,43 @@
 
 #include <iostream>
 
-int main()
+int main (void)
 {
-    std::cout << "=== ClapTrap / ScavTrap / FragTrap demo ===\n";
+	ClapTrap perso1("JUL");
+	ScavTrap perso2("JETT");
+	FragTrap perso3("REYNA");
 
-    ClapTrap basic("Basic");
-    basic.attack("training dummy");
-    basic.takeDamage(5);
-    basic.beRepaired(3);
+	std::cout << " TEST CLAPTRAP " << std::endl;
+	perso1.attack("Omen");
+	perso1.takeDamage(5);
+	perso1.beRepaired(3);
+	perso1.takeDamage(4);
+	perso1.attack("Omen");
+	perso1.beRepaired(3);
+	perso1.attack("Omen");
 
-    std::cout << "\n-- ScavTrap scope begins --\n";
-    {
-        ScavTrap guardian("Guardian");
-        guardian.attack("intruder");
-        guardian.guardGate();
-        guardian.takeDamage(30);
-        guardian.beRepaired(20);
-    }
-    std::cout << "-- ScavTrap scope ends --\n";
+	std::cout << " TEST SCAVTRAP " << std::endl;	
+	perso2.attack("raze");
+	perso2.takeDamage(5);
+	perso2.beRepaired(3);
+	perso2.takeDamage(4);
+	perso2.attack("sage");
+	perso2.beRepaired(3);
+	perso2.attack("gazo");
+	perso2.beRepaired(3);
+	perso2.guardGate();
 
-    std::cout << "\n-- FragTrap scope begins --\n";
-    {
-        FragTrap striker("Striker");
-        striker.attack("target dummy");
-        striker.highFivesGuys();
-        striker.takeDamage(40);
-        striker.beRepaired(25);
+	std::cout << " TEST FRAGTRAP " << std::endl;	
+	perso3.attack("raze");
+	perso3.takeDamage(5);
+	perso3.beRepaired(3);
+	perso3.takeDamage(4);
+	perso3.attack("sage");
+	perso3.beRepaired(3);
+	perso3.attack("gazo");
+	perso3.beRepaired(3);
+	perso3.attack("1");
+	perso3.highFivesGuys();
 
-        std::cout << "\nCopy and assignment checks for FragTrap\n";
-        FragTrap copy(striker);
-        FragTrap assigned("TempFrag");
-        assigned = striker;
-        assigned.attack("another target");
-        assigned.highFivesGuys();
-    }
-    std::cout << "-- FragTrap scope ends --\n";
-
-    std::cout << "=== End of demo ===\n";
-    return 0;
+	return (0);
 }
